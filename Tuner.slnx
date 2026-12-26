@@ -12,4 +12,7 @@
     <Project Path="src/Hosting/Tuner.AppHost/Tuner.AppHost.csproj" />
     <Project Path="src/Hosting/Tuner.ServiceDefaults/Tuner.ServiceDefaults.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Tuner.SharedKernel.Tests/Tuner.SharedKernel.Tests.csproj" />
+  </Folder>
 </Solution>
