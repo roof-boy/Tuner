@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Api/">
+    <Project Path="src/Api/Tuner.Api/Tuner.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/Tuner.Application.Common/Tuner.Application.Common.csproj" />
+    <Project Path="src/BuildingBlocks/Tuner.Infrastructure/Tuner.Infrastructure.csproj" />
+    <Project Path="src/BuildingBlocks/Tuner.SharedKernel/Tuner.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/src/Hosting/">
+    <Project Path="src/Hosting/Tuner.AppHost/Tuner.AppHost.csproj" />
+    <Project Path="src/Hosting/Tuner.ServiceDefaults/Tuner.ServiceDefaults.csproj" />
+  </Folder>
+</Solution>

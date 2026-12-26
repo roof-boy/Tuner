@@ -1,0 +1,17 @@
+<Project>
+    <PropertyGroup>
+        <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    </PropertyGroup>
+
+    <ItemGroup Label="Tests">
+        <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    </ItemGroup>
+    
+    <ItemGroup Label="Every project">
+        <GlobalPackageReference Include="MinVer" Version="8.0.0" />
+    </ItemGroup>
+
+    <ItemGroup Label="ASP.NET Core">
+        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    </ItemGroup>
+</Project>

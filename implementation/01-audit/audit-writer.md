@@ -1,0 +1,30 @@
+# IAuditWriter
+
+# 1. Register IAuditWriter
+
+| Method | Takes | Returns |
+| --- | --- | --- |
+| `Record` | `AuditRecord` (action, target, project, environment, before, after) | nothing |
+| `RecordDetachedAsync` | the same | nothing |
+
+# 2. Implement IAuditWriter
+
+Calls: `IAuditRepository`, `IActorContext`, `TimeProvider`
+
+## 2.1 Record
+
+- Should fill in actor, IP and time itself. Callers never pass them.
+- Should only add to the DbContext. The unit of work saves it with the change.
+- Should throw when no operation is running, so an entry can't be lost silently.
+- Should write `***` for any `SecretValue` in before or after.
+
+## 2.2 RecordDetachedAsync
+
+- Should write in its own transaction, even if the surrounding operation rolls back.
+- Use only for things that fail on purpose: failed sign-ins, and refused reveals.
+
+# 3. Tests
+
+- An entry disappears when the operation rolls back, and a detached one stays
+- A `SecretValue` never reaches the column
+
