@@ -11,9 +11,12 @@ Row 3. Schema `identity`. Who people are and what they may do.
 | [account-service](account-service.md) | `IAccountService` | M1 |
 | [identity-provider-service](identity-provider-service.md) | `IIdentityProviderService` | M8 |
 | [endpoints](endpoints.md) | Routes | M1, M8 |
+| [types](types.md) | Exact requests, results, enums, events | M1, M8 |
+| [internals](internals.md) | Exact members of the entities and internal classes | M1, M8 |
+| [ports-signatures](ports-signatures.md) | Exact members of repositories and `IUserDirectory` | M1, M8 |
 
 - **Calls:** Secrets, Audit
-- **Emits:** `UserRoleChanged`, `UserSignedIn`
+- **Emits:** `UserRoleChangedEvent`, `UserSignedInEvent`
 
 `ISignInService` and `IAccountService` are split out of the design's `IUserService`, to keep each one small.
 

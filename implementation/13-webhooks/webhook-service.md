@@ -1,16 +1,18 @@
 # IWebhookService
 
+Request and result types: [types](types.md).
+
 # 1. Register IWebhookService
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `RegisterAsync` | project id, name, URL, filters | `WebhookDto` and signing secret |
-| `UpdateAsync` | webhook id, name, URL, filters, enabled | `WebhookDto` |
-| `RemoveAsync` | webhook id | nothing |
-| `RotateSecretAsync` | webhook id | new signing secret |
-| `ListAsync` *(read)* | project id | list of `WebhookDto` |
-| `ListDeliveriesAsync` *(read)* | webhook id, `PageRequest` | page with attempts |
-| `ResendAsync` | delivery id | nothing |
+| `RegisterAsync` | `RegisterWebhookRequest request`, `CancellationToken ct` | `Task<Result<IssuedWebhookDto>>` |
+| `UpdateAsync` | `UpdateWebhookRequest request`, `CancellationToken ct` | `Task<Result<WebhookDto>>` |
+| `RemoveAsync` | `Guid projectId`, `Guid webhookId`, `CancellationToken ct` | `Task<Result>` |
+| `RotateSecretAsync` | `Guid projectId`, `Guid webhookId`, `CancellationToken ct` | `Task<Result<string>>` |
+| `ListAsync` *(read)* | `Guid projectId`, `CancellationToken ct` | `Task<Result<IReadOnlyList<WebhookDto>>>` |
+| `ListDeliveriesAsync` *(read)* | `Guid projectId`, `Guid webhookId`, `PageRequest page`, `CancellationToken ct` | `Task<Result<Page<WebhookDeliveryDto>>>` |
+| `ResendAsync` | `ResendDeliveryRequest request`, `CancellationToken ct` | `Task<Result>` |
 
 # 2. Implement IWebhookService
 

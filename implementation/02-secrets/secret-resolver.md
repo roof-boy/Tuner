@@ -1,12 +1,14 @@
 # ISecretResolver
 
+Request and result types: [types](types.md).
+
 Turns secret ids into values at read time.
 
 # 1. Register ISecretResolver
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `ResolveAsync` *(read)* | secret ids | id to `SecretValue` map |
+| `ResolveAsync` *(read)* | `IReadOnlyCollection<Guid> secretIds`, `CancellationToken ct` | `Task<Result<IReadOnlyDictionary<Guid, SecretValue>>>` |
 
 # 2. Implement ISecretResolver
 
@@ -21,9 +23,11 @@ Calls: `ISecretRepository`, `IValueCipher`, `ISecretStoreProvider`
 
 # 3. Register ISecretStoreProvider (port, M8)
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `FetchAsync` | path, field | `SecretValue` |
+| `FetchAsync` | `string path`, `string? field`, `CancellationToken ct` | `Task<Result<SecretValue>>` |
+
+Property: `string StoreName`
 
 | Class | Store |
 | --- | --- |

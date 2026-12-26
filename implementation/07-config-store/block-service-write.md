@@ -1,14 +1,16 @@
 # IConfigBlockService: writes
 
+Request and result types: [types](types.md).
+
 # 1. Register IConfigBlockService (part 1)
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `RegisterConfigBlockAsync` | project id, environment id, name, schema id, kind | `BlockDto` |
-| `PrepareAsync` | block id, values | `PreparedValues` |
-| `PublishAsync` | block id, base version id, `PreparedValues`, reason, break glass | `BlockVersionDto` |
-| `CreateCandidateAsync` | the same | `BlockVersionDto` |
-| `PromoteCandidateAsync` | block id, version id | `BlockVersionDto` |
+| `RegisterConfigBlockAsync` | `RegisterConfigBlockRequest request`, `CancellationToken ct` | `Task<Result<BlockDto>>` |
+| `PrepareAsync` | `PrepareValuesRequest request`, `CancellationToken ct` | `Task<Result<PreparedValues>>` |
+| `PublishAsync` | `PublishVersionRequest request`, `CancellationToken ct` | `Task<Result<BlockVersionDto>>` |
+| `CreateCandidateAsync` | `PublishVersionRequest request`, `CancellationToken ct` | `Task<Result<BlockVersionDto>>` |
+| `PromoteCandidateAsync` | `PromoteCandidateRequest request`, `CancellationToken ct` | `Task<Result<BlockVersionDto>>` |
 
 # 2. Implement IConfigBlockService (part 1)
 
@@ -38,7 +40,7 @@ Makes values safe to store. Approvals calls it before saving a change request.
 - Should refuse with `Conflict` when the base version isn't live.
 - Should validate again. The schema or parent may have changed since preparing.
 - Should also validate every inheriting child with its overrides, and name the child in the error.
-- Should call `ConfigBlock.Publish` and emit `BlockVersionPublished`.
+- Should call `ConfigBlock.Publish`, which raises `BlockVersionPublished`.
 - The version's author is the person who proposed the change. After a review, the current actor is the reviewer, so the request carries the author.
 - Audit: before and after values, secrets as `***`.
 

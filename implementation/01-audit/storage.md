@@ -1,5 +1,7 @@
 # Audit domain and storage
 
+Exact signatures: [internals](internals.md), [types](types.md).
+
 # 1. AuditEntry (Core)
 
 | Property | Notes |

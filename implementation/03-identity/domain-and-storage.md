@@ -1,5 +1,7 @@
 # Identity domain and storage
 
+Exact signatures: [internals](internals.md), [ports-signatures](ports-signatures.md), [types](types.md).
+
 # 1. Core types
 
 | Type | Holds | Rules |

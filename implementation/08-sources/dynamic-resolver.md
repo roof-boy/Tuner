@@ -1,12 +1,14 @@
 # IDynamicResolver
 
+Request and result types: [types](types.md).
+
 Gives delivery the current dynamic values of a block.
 
 # 1. Register IDynamicResolver
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `ResolveAsync` | block id | `DynamicResult`: values, revision, stale flag |
+| `ResolveAsync` | `Guid blockId`, `CancellationToken ct` | `Task<Result<DynamicResult>>` |
 
 # 2. Implement IDynamicResolver
 
@@ -23,7 +25,7 @@ Calls: `ISourceRepository`, `ISourceFetcher`, `ISecretResolver`, `IValueValidato
 - Should return the cached result while it is fresh.
 - Otherwise should fetch once, no matter how many callers wait. `HybridCache` handles one replica; a short lease handles several.
 
-## 2.2 FetchAndStoreAsync (internal)
+## 2.2 ISourceRefresher.FetchAndStoreAsync (internal)
 
 Shared by on-read, the job, and "refresh now".
 

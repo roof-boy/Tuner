@@ -1,13 +1,15 @@
 # IValueValidator
 
+Request and result types: [types](types.md).
+
 What other modules use to check values.
 
 # 1. Register IValueValidator
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `ValidateAsync` *(read)* | schema id, optional version, values, options | nothing, or `ValidationFailed` with field errors |
-| `DescribeAsync` *(read)* | schema id, optional version | `SchemaDefinition` and version number |
+| `ValidateAsync` *(read)* | `Guid schemaId`, `int? version`, `JsonObject values`, `CheckOptions options`, `CancellationToken ct` | `Task<Result>` |
+| `DescribeAsync` *(read)* | `Guid schemaId`, `int? version`, `CancellationToken ct` | `Task<Result<DescribedSchema>>` |
 
 # 2. Implement IValueValidator
 

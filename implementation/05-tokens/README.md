@@ -8,7 +8,9 @@ Row 4. Schema `tokens`. API credentials for services. Milestone [M3](../mileston
 | [token-service](token-service.md) | `ITokenService` |
 | [token-authenticator](token-authenticator.md) | `ITokenAuthenticator`, auth handler |
 | [endpoints](endpoints.md) | Routes |
+| [types](types.md) | Exact requests, results, enums, events |
+| [internals](internals.md) | Exact members of the entities and internal classes |
 
 - **Calls:** Projects, Secrets, Audit
-- **Emits:** `TokenCreated`, `TokenRotated`, `TokenRevoked`
+- **Emits:** `TokenCreatedEvent`, `TokenRotatedEvent`, `TokenRevokedEvent`
 

@@ -1,5 +1,7 @@
 # Tuner.Extensions.Configuration (.NET)
 
+Exact signatures: [dotnet-configuration-signatures](dotnet-configuration-signatures.md).
+
 # 1. AddTuner
 
 Extension on `IConfigurationBuilder`. Takes an action for `TunerConfigurationOptions` (all client options plus `Optional`).

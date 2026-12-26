@@ -1,13 +1,15 @@
 # Change bus and leases
 
+Exact signatures: [common-signatures](common-signatures.md), [message-signatures](message-signatures.md), [infrastructure-signatures](infrastructure-signatures.md).
+
 # 1. IChangeBus
 
 Sends `ChangeNotice`s and token revocations between replicas.
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `PublishAsync` | a bus message | nothing |
-| `SubscribeAsync` | handler | a subscription to dispose |
+| `PublishAsync` | `BusMessage message`, `CancellationToken ct` | `Task` |
+| `SubscribeAsync` | `Func<BusMessage, CancellationToken, Task> handler`, `Func<CancellationToken, Task> onReconnected`, `CancellationToken ct` | `Task<IAsyncDisposable>` |
 
 ## 1.1 ValkeyChangeBus
 

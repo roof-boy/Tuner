@@ -1,14 +1,16 @@
 # IConfigBlockService: undo, redo, restore
 
+Request and result types: [types](types.md).
+
 The rules are in [domain](domain.md), section 3.
 
 # 1. Register IConfigBlockService (part 2)
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `UndoAsync` | block id, expected live version id | `BlockVersionDto` |
-| `RedoAsync` | block id, expected live version id | `BlockVersionDto` |
-| `RestoreAsync` | block id, expected live version id, version id, reason | `BlockVersionDto` |
+| `UndoAsync` | `MoveLiveVersionRequest request`, `CancellationToken ct` | `Task<Result<BlockVersionDto>>` |
+| `RedoAsync` | `MoveLiveVersionRequest request`, `CancellationToken ct` | `Task<Result<BlockVersionDto>>` |
+| `RestoreAsync` | `RestoreVersionRequest request`, `CancellationToken ct` | `Task<Result<BlockVersionDto>>` |
 
 # 2. Implement IConfigBlockService (part 2)
 
@@ -21,17 +23,17 @@ Calls: `IConfigBlockRepository`, `IValueValidator`, `IEnvironmentService`, `IAud
 
 ## 2.1 UndoAsync
 
-- Should call `ConfigBlock.Undo` and emit `BlockUndone`.
+- Should call `ConfigBlock.Undo`, which raises `BlockUndone`.
 - The event's version is the one that became live.
 
 ## 2.2 RedoAsync
 
-- Should call `ConfigBlock.Redo` and emit `BlockRedone`.
+- Should call `ConfigBlock.Redo`, which raises `BlockRedone`.
 
 ## 2.3 RestoreAsync
 
 - Should refuse with `NotFound` when the version isn't in this block.
-- Should create a new version with source `Restore`, and emit `BlockRestored`.
+- Should create a new version with source `Restore`. `ConfigBlock.Restore` raises `BlockRestored`.
 - Can reuse the same secret references, since the block is the same.
 
 # 3. Tests

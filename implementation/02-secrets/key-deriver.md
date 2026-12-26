@@ -1,12 +1,14 @@
 # IKeyDeriver
 
+Request and result types: [types](types.md).
+
 Gives other modules stable keys without showing them the master key. Fixes [C1](../decisions.md).
 
 # 1. Register IKeyDeriver
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `DeriveAsync` | purpose text, length | key bytes |
+| `DeriveAsync` | `string purpose`, `int length`, `CancellationToken ct` | `Task<byte[]>` |
 
 # 2. Implement IKeyDeriver
 

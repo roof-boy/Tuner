@@ -1,9 +1,11 @@
 # Webhook delivery
 
+Request and result types: [types](types.md).
+
 # 1. WebhookFanout (outbox consumer)
 
-- Consumes every event that carries a `ChangeNotice`.
-- Should add one `Delivery` per matching, enabled webhook. Sends nothing itself.
+- Consumes `ChangeNotice`.
+- Should add one `WebhookDelivery` per matching, enabled webhook. Sends nothing itself.
 - The body is `ChangeNotice.ToWire()`, stored as text.
 
 # 2. WebhookDeliveryJob
@@ -16,9 +18,9 @@ Every 2 seconds, in the `worker` role.
 
 # 3. Register IWebhookSender (port)
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `SendAsync` | URL, body, headers | status code, duration, error |
+| `SendAsync` | `Uri url`, `string body`, `IReadOnlyDictionary<string, string> headers`, `CancellationToken ct` | `Task<WebhookSendResult>` |
 
 - Should use [`GuardedHttpHandler`](../08-sources/fetchers.md), a 10 second timeout and no redirects.
 - Any 2xx is a success.

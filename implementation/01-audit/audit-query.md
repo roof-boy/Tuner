@@ -1,13 +1,15 @@
 # IAuditQueryService
 
+Request and result types: [types](types.md).
+
 # 1. Register IAuditQueryService
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `SearchAsync` *(read)* | `AuditFilter`, `PageRequest` | `Page<AuditEntryDto>` |
-| `ExportAsync` *(read)* | `AuditFilter`, format (CSV or JSON) | a stream of rows |
-| `GetRetentionAsync` *(read)* | nothing | months |
-| `SetRetentionAsync` | months | nothing |
+| `SearchAsync` *(read)* | `AuditFilter filter`, `PageRequest page`, `CancellationToken ct` | `Task<Result<Page<AuditEntryDto>>>` |
+| `ExportAsync` *(read)* | `AuditFilter filter`, `AuditExportFormat format`, `CancellationToken ct` | `Task<Result<AuditExport>>` |
+| `GetRetentionAsync` *(read)* | `CancellationToken ct` | `Task<Result<int>>` |
+| `SetRetentionAsync` | `SetAuditRetentionRequest request`, `CancellationToken ct` | `Task<Result>` |
 
 `AuditFilter`: project, environment, actor, action, from, to. All optional.
 

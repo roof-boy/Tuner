@@ -1,5 +1,7 @@
 # Shared kernel
 
+Exact signatures: [shared-kernel-signatures](shared-kernel-signatures.md).
+
 Project `Tuner.SharedKernel`. No package references at all.
 
 # 1. Result and Error
@@ -22,6 +24,7 @@ Project `Tuner.SharedKernel`. No package references at all.
 | `Entity` | `Id`, equality by id |
 | `AggregateRoot` | `DomainEvents`, protected `Raise(event)`, `ClearDomainEvents()` |
 | `IDomainEvent` | marker, with `OccurredAt` |
+| `ActorRef`, `ActorKind`, `ProjectRole` | shared by several modules |
 
 - Aggregates receive the current time as an argument. Core never reads a clock.
 

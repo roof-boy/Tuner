@@ -1,13 +1,15 @@
 # ITokenService
 
+Request and result types: [types](types.md).
+
 # 1. Register ITokenService
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `CreateAsync` | project id or null, name, permissions, grants, expiry | token text and `TokenDto` |
-| `RotateAsync` | project id or null, token id, overlap | token text and `TokenDto` |
-| `RevokeAsync` | project id or null, token id | nothing |
-| `ListAsync` *(read)* | project id or null | list of `TokenDto` |
+| `CreateAsync` | `CreateTokenRequest request`, `CancellationToken ct` | `Task<Result<IssuedTokenDto>>` |
+| `RotateAsync` | `RotateTokenRequest request`, `CancellationToken ct` | `Task<Result<IssuedTokenDto>>` |
+| `RevokeAsync` | `RevokeTokenRequest request`, `CancellationToken ct` | `Task<Result>` |
+| `ListAsync` *(read)* | `Guid? projectId`, `CancellationToken ct` | `Task<Result<IReadOnlyList<TokenDto>>>` |
 
 A null project means an instance-wide token, managed by Instance Admins.
 
@@ -22,17 +24,17 @@ Calls: `ITokenRepository`, `IEnvironmentService`, `IKeyDeriver`, `IAuditWriter`
 - Should return the text once, and never log or audit it.
 - For a project token, every grant should name that project, and environments should belong to it.
 - Block keys that don't exist yet are fine.
-- Should emit `TokenCreated`.
+- Should emit `TokenCreatedEvent`.
 
 ## 2.2 RotateAsync
 
 - Should copy name, permissions, grants and expiry length to the new token.
 - Overlap: 0 to 30 days, default 24 hours.
-- Should emit `TokenRotated`.
+- Should emit `TokenRotatedEvent`.
 
 ## 2.3 RevokeAsync
 
-- Should emit `TokenRevoked`. `TokenRevocationConsumer` (outbox) then sends it on `IChangeBus`.
+- Should emit `TokenRevokedEvent`. `TokenRevocationConsumer` (outbox) then sends it on `IChangeBus`.
 - Every replica clears its cached token and closes that token's live streams.
 
 ## 2.4 ListAsync

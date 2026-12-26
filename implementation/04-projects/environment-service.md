@@ -1,15 +1,17 @@
 # IEnvironmentService
 
+Request and result types: [types](types.md).
+
 # 1. Register IEnvironmentService
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `CreateAsync` | project id, name, optional key, mode, source environment id | `EnvironmentDto` |
-| `SetApprovalPolicyAsync` | environment id, require approval, reviewer role | nothing |
-| `GetAsync` *(read)* | environment id | `EnvironmentDto` |
-| `ResolveKeysAsync` *(read)* | project key, environment key | ids and `EnvironmentDto` |
-| `ListAsync` *(read)* | project id | list of `EnvironmentDto` |
-| `ListChildrenAsync` *(read)* | environment id | list of `EnvironmentDto` |
+| `CreateAsync` | `CreateEnvironmentRequest request`, `CancellationToken ct` | `Task<Result<EnvironmentDto>>` |
+| `SetApprovalPolicyAsync` | `SetApprovalPolicyRequest request`, `CancellationToken ct` | `Task<Result>` |
+| `GetAsync` *(read)* | `Guid projectId`, `Guid environmentId`, `CancellationToken ct` | `Task<Result<EnvironmentDto>>` |
+| `ResolveKeysAsync` *(read)* | `string projectKey`, `string environmentKey`, `CancellationToken ct` | `Task<Result<ResolvedEnvironment>>` |
+| `ListAsync` *(read)* | `Guid projectId`, `CancellationToken ct` | `Task<Result<IReadOnlyList<EnvironmentDto>>>` |
+| `ListChildrenAsync` *(read)* | `Guid environmentId`, `CancellationToken ct` | `Task<Result<IReadOnlyList<EnvironmentDto>>>` |
 
 Mode is `Empty`, `Copy` or `Inherit`.
 
@@ -24,7 +26,7 @@ Calls: `IEnvironmentRepository`, `IProjectRepository`, `IEnvironmentSeeder`, `IA
 - **Inherit:** should set the parent, and refuse if the parent itself inherits.
 - Copying an inheriting environment should give the copy the same parent and overrides.
 - New environments should always start with approval off, even for a copy.
-- Should emit `EnvironmentCreated`.
+- Should emit `EnvironmentCreatedEvent`.
 
 ## 2.2 SetApprovalPolicyAsync
 
@@ -49,9 +51,9 @@ Calls: `IEnvironmentRepository`, `IProjectRepository`, `IEnvironmentSeeder`, `IA
 
 # 3. Register IEnvironmentSeeder (port)
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `SeedAsync` | source environment id, new environment id | number of blocks copied |
+| `SeedAsync` | `Guid projectId`, `Guid sourceEnvironmentId`, `Guid newEnvironmentId`, `CancellationToken ct` | `Task<Result<int>>` |
 
 - Implemented in [ConfigStore](../07-config-store/environment-seeder.md) in M2. Until then, register one that returns 0.
 

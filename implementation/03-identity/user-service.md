@@ -1,20 +1,22 @@
 # IUserService
 
+Request and result types: [types](types.md).
+
 For administrators managing other people.
 
 # 1. Register IUserService
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `CreateAsync` | email, display name | user and setup link |
-| `ListAsync` *(read)* | search, `PageRequest` | `Page<UserDto>` |
-| `IssueResetLinkAsync` | user id | reset link |
-| `SetDisabledAsync` | user id, flag | nothing |
-| `SetInstanceAdminAsync` | user id, flag | nothing |
-| `ListMembersAsync` *(read)* | project id | members with role and origin |
-| `AssignRoleAsync` | project id, user id, role | nothing |
-| `RemoveRoleAsync` | project id, user id | nothing |
-| `SetRevealGrantAsync` | project id, role, flag | nothing |
+| `CreateAsync` | `CreateUserRequest request`, `CancellationToken ct` | `Task<Result<UserLinkDto>>` |
+| `ListAsync` *(read)* | `string? search`, `PageRequest page`, `CancellationToken ct` | `Task<Result<Page<UserDto>>>` |
+| `IssueResetLinkAsync` | `Guid userId`, `CancellationToken ct` | `Task<Result<UserLinkDto>>` |
+| `SetDisabledAsync` | `SetUserDisabledRequest request`, `CancellationToken ct` | `Task<Result>` |
+| `SetInstanceAdminAsync` | `SetInstanceAdminRequest request`, `CancellationToken ct` | `Task<Result>` |
+| `ListMembersAsync` *(read)* | `Guid projectId`, `CancellationToken ct` | `Task<Result<ProjectMembersDto>>` |
+| `AssignRoleAsync` | `AssignRoleRequest request`, `CancellationToken ct` | `Task<Result>` |
+| `RemoveRoleAsync` | `RemoveRoleRequest request`, `CancellationToken ct` | `Task<Result>` |
+| `SetRevealGrantAsync` | `SetRevealGrantRequest request`, `CancellationToken ct` | `Task<Result>` |
 
 # 2. Implement IUserService
 
@@ -50,11 +52,11 @@ Calls: `IUserDirectory`, `IRoleRepository`, `IOneTimeLinkRepository`, `IAuditWri
 ## 2.7 AssignRoleAsync
 
 - Should replace the existing role.
-- Should emit `UserRoleChanged`.
+- Should emit `UserRoleChangedEvent`.
 
 ## 2.8 RemoveRoleAsync
 
-- Should succeed when there is no role. Emits `UserRoleChanged` only when something changed.
+- Should succeed when there is no role. Emits `UserRoleChangedEvent` only when something changed.
 
 ## 2.9 SetRevealGrantAsync
 

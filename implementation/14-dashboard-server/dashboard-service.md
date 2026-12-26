@@ -1,14 +1,16 @@
 # IDashboardService
 
+Request and result types: [types](types.md).
+
 # 1. Register IDashboardService
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `ListMyProjectsAsync` *(read)* | nothing | projects the user can see, with role |
-| `GetHomeAsync` *(read)* | nothing | review queue and alerts |
-| `DismissAlertAsync` | alert id | nothing |
-| `GetPreferencesAsync` *(read)* | nothing | theme, page size, last project |
-| `SavePreferencesAsync` | preferences | nothing |
+| `ListMyProjectsAsync` *(read)* | `CancellationToken ct` | `Task<Result<IReadOnlyList<MyProjectDto>>>` |
+| `GetHomeAsync` *(read)* | `CancellationToken ct` | `Task<Result<HomeDto>>` |
+| `DismissAlertAsync` | `Guid alertId`, `CancellationToken ct` | `Task<Result>` |
+| `GetPreferencesAsync` *(read)* | `CancellationToken ct` | `Task<Result<PreferencesDto>>` |
+| `SavePreferencesAsync` | `PreferencesDto preferences`, `CancellationToken ct` | `Task<Result>` |
 
 # 2. Implement IDashboardService
 

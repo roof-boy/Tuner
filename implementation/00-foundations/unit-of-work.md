@@ -4,9 +4,12 @@ Interface in `Tuner.Application.Common`, class `UnitOfWork` in `Tuner.Infrastruc
 
 # 1. Register IUnitOfWork
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `ExecuteAsync` | request, work delegate, `CancellationToken` | `Result<T>` |
+| `ExecuteAsync<TRequest, T>` | `TRequest request`, `Func<CancellationToken, Task<Result<T>>> work`, `CancellationToken ct` | `Task<Result<T>>` |
+| `ExecuteAsync<TRequest>` | `TRequest request`, `Func<CancellationToken, Task<Result>> work`, `CancellationToken ct` | `Task<Result>` |
+
+- The second one is for methods that return nothing.
 
 # 2. Implement IUnitOfWork
 

@@ -1,5 +1,7 @@
 # API host
 
+Exact signatures: [infrastructure-signatures](infrastructure-signatures.md).
+
 Project `Tuner.Api`.
 
 # 1. Program.cs

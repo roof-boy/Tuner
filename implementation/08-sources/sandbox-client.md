@@ -1,10 +1,12 @@
 # Script fetcher and sandbox client
 
+Request and result types: [types](types.md).
+
 # 1. Register IScriptRunner (port)
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `RunAsync` | script, input JSON, secrets, allowed hosts, limits | output JSON, logs, duration, error |
+| `RunAsync` | `ScriptRunRequest request`, `CancellationToken ct` | `Task<ScriptRunResult>` |
 
 # 2. ScriptSourceFetcher (Application)
 

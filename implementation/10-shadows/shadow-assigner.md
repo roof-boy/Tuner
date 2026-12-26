@@ -1,12 +1,14 @@
 # IShadowAssigner
 
+Request and result types: [types](types.md).
+
 Decides which version an instance gets. No database, no clock.
 
 # 1. Register IShadowAssigner
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `Assign` | running shadows of an environment, block id, instance id or null | shadow id and candidate version id, or none |
+| `Assign` | `IReadOnlyList<RunningShadow> shadows`, `Guid blockId`, `string? instanceId` | `ShadowAssignment?` |
 
 # 2. Implement IShadowAssigner
 

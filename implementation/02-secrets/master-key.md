@@ -1,12 +1,16 @@
 # Master key
 
+Request and result types: [types](types.md).
+
 # 1. Register IMasterKeyProvider (port)
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `GetCurrentVersionAsync` | nothing | version name |
-| `WrapAsync` | 32 bytes | wrapped bytes and version |
-| `UnwrapAsync` | wrapped bytes, version | 32 bytes |
+| `GetCurrentVersionAsync` | `CancellationToken ct` | `Task<string>` |
+| `WrapAsync` | `ReadOnlyMemory<byte> key`, `CancellationToken ct` | `Task<WrappedKey>` |
+| `UnwrapAsync` | `WrappedKey wrapped`, `CancellationToken ct` | `Task<byte[]>` |
+
+Property: `string Name`
 
 # 2. Implement the providers (Infrastructure)
 
@@ -24,10 +28,10 @@
 
 # 3. Register IMasterKeyService
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `GetStatusAsync` *(read)* | nothing | provider, version, keys left to re-wrap |
-| `RotateAsync` | nothing | number of keys re-wrapped |
+| `GetStatusAsync` *(read)* | `CancellationToken ct` | `Task<Result<MasterKeyStatusDto>>` |
+| `RotateAsync` | `CancellationToken ct` | `Task<Result<int>>` |
 
 # 4. Implement IMasterKeyService
 
@@ -42,7 +46,7 @@ Calls: `IMasterKeyProvider`, `ISecretRepository`, `IAuditWriter`
 - Should re-wrap every data key and the instance key that isn't at the current version.
 - Should work in batches, and be safe to run again after a stop.
 - Should not touch secret values.
-- Should emit `MasterKeyRotated` and audit it.
+- Should emit `MasterKeyRotatedEvent` and audit it.
 - Runs from `MasterKeyRotationJob` when startup sees a new version, or from the endpoint.
 
 # 5. DataKeyCache

@@ -1,11 +1,13 @@
 # IAuditWriter
 
+Request and result types: [types](types.md).
+
 # 1. Register IAuditWriter
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `Record` | `AuditRecord` (action, target, project, environment, before, after) | nothing |
-| `RecordDetachedAsync` | the same | nothing |
+| `Record` | `AuditRecord record` | `void` |
+| `RecordDetachedAsync` | `AuditRecord record`, `CancellationToken ct` | `Task` |
 
 # 2. Implement IAuditWriter
 

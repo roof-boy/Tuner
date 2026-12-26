@@ -1,5 +1,7 @@
 # Persistence base
 
+Exact signatures: [infrastructure-signatures](infrastructure-signatures.md).
+
 Project `Tuner.Infrastructure`.
 
 # 1. ModuleDbContext

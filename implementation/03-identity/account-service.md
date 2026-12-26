@@ -1,17 +1,19 @@
 # IAccountService
 
+Request and result types: [types](types.md).
+
 For a person managing their own account.
 
 # 1. Register IAccountService
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `CompleteLinkAsync` | link token, new password | nothing |
-| `GetMeAsync` *(read)* | nothing | profile, instance role, project roles |
-| `ChangePasswordAsync` | old and new password | nothing |
-| `StartTotpAsync` | nothing | key and `otpauth` address |
-| `ConfirmTotpAsync` | code | recovery codes |
-| `DisableTotpAsync` | password | nothing |
+| `CompleteLinkAsync` | `CompleteLinkRequest request`, `CancellationToken ct` | `Task<Result>` |
+| `GetMeAsync` *(read)* | `CancellationToken ct` | `Task<Result<MeDto>>` |
+| `ChangePasswordAsync` | `ChangePasswordRequest request`, `CancellationToken ct` | `Task<Result>` |
+| `StartTotpAsync` | `CancellationToken ct` | `Task<Result<TotpSetupDto>>` |
+| `ConfirmTotpAsync` | `ConfirmTotpRequest request`, `CancellationToken ct` | `Task<Result<IReadOnlyList<string>>>` |
+| `DisableTotpAsync` | `DisableTotpRequest request`, `CancellationToken ct` | `Task<Result>` |
 
 # 2. Implement IAccountService
 

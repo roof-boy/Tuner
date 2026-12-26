@@ -9,9 +9,11 @@ Row 6. Schema `shadows`. Tests a candidate on a share of instances. Milestone [M
 | [shadow-service](shadow-service.md) | `IShadowService` |
 | [version-pins](version-pins.md) | Keeps shadow versions from clean-up |
 | [endpoints](endpoints.md) | Routes |
+| [types](types.md) | Exact requests, results, enums, events |
+| [internals](internals.md) | Exact members of the entities and internal classes |
 
 - **Calls:** ConfigStore, Projects, Audit
-- **Emits:** `ShadowStarted`, `ShadowResized`, `ShadowCommitted`, `ShadowRolledBack`
+- **Emits:** `ChangeNotice` with the kinds `ShadowStarted`, `ShadowResized`, `ShadowCommitted`, `ShadowRolledBack`
 
 ## Rules in short
 

@@ -1,5 +1,7 @@
 # Tuner.Client (.NET)
 
+Exact signatures: [dotnet-signatures](dotnet-signatures.md), [dotnet-internals-signatures](dotnet-internals-signatures.md).
+
 `sdks/dotnet/Tuner.Client`. Targets net8.0 and net10.0. Uses only Microsoft.Extensions packages.
 
 # 1. TunerClient (public)

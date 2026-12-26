@@ -1,15 +1,17 @@
 # IAccessControl
 
+Request and result types: [types](types.md).
+
 The one place that answers "may this person do this here?"
 
 # 1. Register IAccessControl
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `HasPermissionAsync` *(read)* | user id, project id or null, `Permission` | true or false |
-| `GetProjectRoleAsync` *(read)* | user id, project id | role or none |
-| `ListProjectIdsAsync` *(read)* | user id | project ids, or "all" |
-| `ListMembersAsync` *(read)* | project id, lowest role | user ids |
+| `HasPermissionAsync` *(read)* | `Guid userId`, `Guid? projectId`, `Permission permission`, `CancellationToken ct` | `Task<bool>` |
+| `GetProjectRoleAsync` *(read)* | `Guid userId`, `Guid projectId`, `CancellationToken ct` | `Task<ProjectRole?>` |
+| `ListProjectIdsAsync` *(read)* | `Guid userId`, `CancellationToken ct` | `Task<VisibleProjects>` |
+| `ListMembersAsync` *(read)* | `Guid projectId`, `ProjectRole lowestRole`, `CancellationToken ct` | `Task<IReadOnlyList<Guid>>` |
 
 # 2. Implement IAccessControl
 

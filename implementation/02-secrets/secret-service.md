@@ -1,15 +1,17 @@
 # ISecretService
 
+Request and result types: [types](types.md).
+
 # 1. Register ISecretService
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `ProtectAsync` | project id or null, owner id, `SecretValue` | secret id |
-| `RegisterReferenceAsync` | owner id, store, path, field | secret id |
-| `UnprotectAsync` *(read)* | secret id | `SecretValue` |
-| `RevealAsync` | project id, secret id | `SecretValue` |
-| `CopyAsync` | secret ids, new owner id | old id to new id map |
-| `DeleteAsync` | secret ids | nothing |
+| `ProtectAsync` | `Guid? projectId`, `Guid ownerId`, `SecretValue value`, `CancellationToken ct` | `Task<Result<Guid>>` |
+| `RegisterReferenceAsync` | `Guid ownerId`, `ExternalSecretReference reference`, `CancellationToken ct` | `Task<Result<Guid>>` |
+| `UnprotectAsync` *(read)* | `Guid secretId`, `CancellationToken ct` | `Task<Result<SecretValue>>` |
+| `RevealAsync` | `Guid projectId`, `Guid secretId`, `CancellationToken ct` | `Task<Result<SecretValue>>` |
+| `CopyAsync` | `IReadOnlyCollection<Guid> secretIds`, `Guid newOwnerId`, `CancellationToken ct` | `Task<Result<IReadOnlyDictionary<Guid, Guid>>>` |
+| `DeleteAsync` | `IReadOnlyCollection<Guid> secretIds`, `CancellationToken ct` | `Task<Result>` |
 
 # 2. Implement ISecretService
 
@@ -33,7 +35,7 @@ Calls: `ISecretRepository`, `IValueCipher`, `IMasterKeyProvider`, `ISecretResolv
 
 - Used by the dashboard only. The endpoint checks `RevealSecrets`.
 - Should check that the secret belongs to the project.
-- Should audit every reveal and emit `SecretRevealed`.
+- Should audit every reveal and emit `SecretRevealedEvent`.
 - If the audit entry can't be saved, the value must not be returned.
 
 ## 2.5 CopyAsync

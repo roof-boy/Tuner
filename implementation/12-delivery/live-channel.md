@@ -1,12 +1,16 @@
 # ILiveChannel
 
+Request and result types: [types](types.md).
+
 # 1. Register ILiveChannel
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `StreamAsync` *(read)* | token, instance id, environments, last event id | async stream of SSE items |
-| `Broadcast` | `ChangeNotice` | nothing |
-| `CloseForToken` | token id | nothing |
+| `StreamAsync` *(read)* | `LiveRequest request`, `CancellationToken ct` | `Task<Result<IAsyncEnumerable<SseItem<ChangeEnvelope?>>>>` |
+| `Broadcast` | `ChangeNotice notice` | `void` |
+| `CloseForToken` | `Guid tokenId` | `void` |
+| `ResyncAll` | none | `void` |
+| `IsConnected` | `Guid environmentId`, `string instanceId` | `bool` |
 
 # 2. Implement ILiveChannel
 
@@ -31,6 +35,14 @@ Singleton. Calls: `IOutboxReader`, `ITokenAuthenticator`, `ISnapshotCache`
 ## 2.3 CloseForToken
 
 - Called when a revocation arrives on the bus.
+
+## 2.4 ResyncAll
+
+- Called after a lost bus connection. Should send `resync` to every stream.
+
+## 2.5 IsConnected
+
+- True while this replica holds a stream for that instance.
 
 # 3. Metrics
 

@@ -1,5 +1,7 @@
 # Delivery storage and cache
 
+Exact signatures: [internals](internals.md).
+
 # 1. ISnapshotCache (port)
 
 | Method | Key | Holds |

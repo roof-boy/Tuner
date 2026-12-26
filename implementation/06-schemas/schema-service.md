@@ -1,14 +1,16 @@
 # ISchemaService
 
+Request and result types: [types](types.md).
+
 # 1. Register ISchemaService
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `CreateAsync` | project id, name, definition | `SchemaDto` |
-| `PreviewAsync` *(read)* | schema id, definition, migrations | effect per environment |
-| `PublishVersionAsync` | schema id, base version, definition, migrations | `SchemaDto` |
-| `ListAsync` *(read)* | project id | names and current versions |
-| `GetAsync` *(read)* | schema id, optional version | `SchemaDto` |
+| `CreateAsync` | `CreateSchemaRequest request`, `CancellationToken ct` | `Task<Result<SchemaDto>>` |
+| `PreviewAsync` *(read)* | `PreviewSchemaRequest request`, `CancellationToken ct` | `Task<Result<MigrationPreviewDto>>` |
+| `PublishVersionAsync` | `PublishSchemaRequest request`, `CancellationToken ct` | `Task<Result<SchemaDto>>` |
+| `ListAsync` *(read)* | `Guid projectId`, `CancellationToken ct` | `Task<Result<IReadOnlyList<SchemaSummaryDto>>>` |
+| `GetAsync` *(read)* | `Guid projectId`, `Guid schemaId`, `int? version`, `CancellationToken ct` | `Task<Result<SchemaDto>>` |
 
 # 2. Implement ISchemaService
 
@@ -40,10 +42,10 @@ Calls: `ISchemaRepository`, `DefinitionChecker`, `ISchemaMigrationTarget`, `IAud
 
 # 3. Register ISchemaMigrationTarget (port)
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `PreviewAsync` *(read)* | schema id, new definition, migrations | effect per block |
-| `ApplyAsync` | the same | number of blocks changed |
+| `PreviewAsync` *(read)* | `SchemaMigration migration`, `CancellationToken ct` | `Task<Result<MigrationPreviewDto>>` |
+| `ApplyAsync` | `SchemaMigration migration`, `CancellationToken ct` | `Task<Result<int>>` |
 
 - Implemented in [ConfigStore](../07-config-store/schema-migration-target.md).
 

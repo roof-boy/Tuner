@@ -1,5 +1,7 @@
 # Tuner.Schemas.Rules
 
+Exact signatures: [rules-signatures](rules-signatures.md).
+
 Folder `src/Dashboard/Tuner.Schemas.Rules`. No server dependencies, because it also runs in the browser.
 
 # 1. SchemaDefinition
@@ -18,19 +20,19 @@ Folder `src/Dashboard/Tuner.Schemas.Rules`. No server dependencies, because it a
 
 | Rule | For |
 | --- | --- |
-| `Range` | integer, decimal, duration |
-| `Length` | string |
-| `Pattern` | string |
-| `AllowedValues` | string, integer, decimal |
-| `ItemCount` | list |
+| `RangeRule` | integer, decimal, duration |
+| `LengthRule` | string |
+| `PatternRule` | string |
+| `AllowedValuesRule` | string, integer, decimal |
+| `ItemCountRule` | list |
 
 - `Pattern` should use `RegexOptions.NonBacktracking`, so no pattern can hang the server.
 
 # 3. ValueChecker
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `Check` | definition, values, options | list of field errors |
+| `Check` | `SchemaDefinition definition`, `JsonObject values`, `CheckOptions options` | `IReadOnlyList<FieldError>` |
 
 - Should report every error, not stop at the first.
 - Should refuse unknown fields.

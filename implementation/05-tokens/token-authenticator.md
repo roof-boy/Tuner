@@ -1,11 +1,13 @@
 # ITokenAuthenticator
 
+Request and result types: [types](types.md).
+
 # 1. Register ITokenAuthenticator
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `AuthenticateAsync` *(read)* | token text | `TokenPrincipal` or `Unauthorized` |
-| `RecordUse` | token id, instance id | nothing |
+| `AuthenticateAsync` *(read)* | `string tokenText`, `CancellationToken ct` | `Task<Result<TokenPrincipal>>` |
+| `RecordUse` | `Guid tokenId`, `string? instanceId` | `void` |
 
 `TokenPrincipal`: token id, name, permissions, grants, expiry, `Covers(…)`.
 

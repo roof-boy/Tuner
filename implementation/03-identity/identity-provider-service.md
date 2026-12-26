@@ -1,15 +1,17 @@
 # IIdentityProviderService
 
+Request and result types: [types](types.md).
+
 # 1. Register IIdentityProviderService
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `ListEnabledAsync` *(read)* | nothing | id and name, for the sign-in page |
-| `ListAsync` *(read)* | nothing | full settings, secret masked |
-| `CreateAsync` | name, authority, client id, client secret, scopes, group claim | provider |
-| `UpdateAsync` | the same, secret optional | provider |
-| `DeleteAsync` | provider id | nothing |
-| `SetGroupMappingsAsync` | provider id, list of mappings | nothing |
+| `ListEnabledAsync` *(read)* | `CancellationToken ct` | `Task<Result<IReadOnlyList<ProviderButtonDto>>>` |
+| `ListAsync` *(read)* | `CancellationToken ct` | `Task<Result<IReadOnlyList<IdentityProviderDto>>>` |
+| `CreateAsync` | `CreateIdentityProviderRequest request`, `CancellationToken ct` | `Task<Result<IdentityProviderDto>>` |
+| `UpdateAsync` | `UpdateIdentityProviderRequest request`, `CancellationToken ct` | `Task<Result<IdentityProviderDto>>` |
+| `DeleteAsync` | `Guid providerId`, `CancellationToken ct` | `Task<Result>` |
+| `SetGroupMappingsAsync` | `SetGroupMappingsRequest request`, `CancellationToken ct` | `Task<Result>` |
 
 # 2. Implement IIdentityProviderService
 
@@ -44,6 +46,6 @@ Calls: `IIdentityProviderRepository`, `ISecretService`, `IAuditWriter`
 # 3. DynamicOidcSchemes (Tuner.Api)
 
 - Should add, change and remove OpenID Connect schemes through `IAuthenticationSchemeProvider`.
-- Should refresh on every replica when a provider changes, through [`IChangeBus`](../00-foundations/bus-and-leases.md).
+- Should refresh on every replica when a provider changes, through [`IChangeBus`](../00-foundations/bus-and-leases.md). `IdentityProviderChangeConsumer` (outbox) turns `IdentityProvidersChangedEvent` into the bus message.
 - Uses authorization code with PKCE.
 

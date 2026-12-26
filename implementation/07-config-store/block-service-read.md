@@ -1,18 +1,20 @@
 # IConfigBlockService: reads
 
+Request and result types: [types](types.md).
+
 # 1. Register IConfigBlockService (part 3)
 
 All are *read* methods.
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `ListAsync` | environment id | list of `BlockSummaryDto` |
-| `GetAsync` | block id | `BlockDto` with live values and origins |
-| `GetVersionAsync` | block id, version id | `BlockVersionDto` |
-| `GetHistoryAsync` | block id, `PageRequest` | `Page<BlockHistoryDto>` |
-| `DiffAsync` | two (block id, version id) pairs | list of field changes |
-| `ResolveStaticAsync` | block id, optional version id | merged values with secret references |
-| `GetEnvironmentIndexAsync` | environment id | `EnvironmentIndex` |
+| `ListAsync` | `Guid projectId`, `Guid environmentId`, `CancellationToken ct` | `Task<Result<IReadOnlyList<BlockSummaryDto>>>` |
+| `GetAsync` | `Guid projectId`, `Guid blockId`, `CancellationToken ct` | `Task<Result<BlockDto>>` |
+| `GetVersionAsync` | `Guid projectId`, `Guid blockId`, `Guid versionId`, `CancellationToken ct` | `Task<Result<BlockVersionDto>>` |
+| `GetHistoryAsync` | `Guid projectId`, `Guid blockId`, `PageRequest page`, `CancellationToken ct` | `Task<Result<Page<BlockHistoryDto>>>` |
+| `DiffAsync` | `Guid projectId`, `VersionRef left`, `VersionRef right`, `CancellationToken ct` | `Task<Result<IReadOnlyList<FieldChangeDto>>>` |
+| `ResolveStaticAsync` | `Guid projectId`, `Guid environmentId`, `Guid blockId`, `Guid? versionId`, `CancellationToken ct` | `Task<Result<ResolvedValues>>` |
+| `GetEnvironmentIndexAsync` | `Guid projectId`, `Guid environmentId`, `CancellationToken ct` | `Task<Result<EnvironmentIndex>>` |
 
 # 2. Implement IConfigBlockService (part 3)
 

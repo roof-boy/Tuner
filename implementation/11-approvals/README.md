@@ -9,7 +9,9 @@ Row 7. Schema `approvals`. The single door for every change to values.
 | [review-methods](review-methods.md) | Approve, deny, rebase, withdraw | M5 |
 | [out-of-date-marker](out-of-date-marker.md) | Marks stale requests | M5 |
 | [endpoints](endpoints.md) | Routes | M5 |
+| [types](types.md) | Exact requests, results, enums, events | M2, M5 |
+| [internals](internals.md) | Exact members of the entities and internal classes | M2, M5 |
 
 - **Calls:** Shadows, ConfigStore, Projects, Identity, Secrets, Audit
-- **Emits:** `ChangeRequestOpened`, `ChangeRequestApproved`, `ChangeRequestDenied`, `ChangeRequestWithdrawn`, `BreakGlassUsed`
+- **Emits:** `ChangeRequestOpenedEvent`, `ChangeRequestApprovedEvent`, `ChangeRequestDeniedEvent`, `ChangeRequestWithdrawnEvent`, `BreakGlassUsedEvent`
 

@@ -1,5 +1,7 @@
 # Secrets domain and storage
 
+Exact signatures: [entity-signatures](entity-signatures.md), [internals](internals.md), [types](types.md).
+
 # 1. Core types
 
 | Type | Holds | Rules |

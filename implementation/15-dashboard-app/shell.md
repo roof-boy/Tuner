@@ -9,12 +9,14 @@
 
 # 2. SessionState
 
-| Member | Does |
-| --- | --- |
-| `LoadAsync` | reads `/me` and preferences |
-| `Can(permission, projectId)` | used by pages to show or hide |
-| `CurrentProject`, `CurrentEnvironment` | follow the route |
-| `Changed` | event for components |
+| Member | Type or returns | Does |
+| --- | --- | --- |
+| `LoadAsync(CancellationToken ct)` | `Task` | reads `/me` and preferences |
+| `Can(Permission permission, Guid projectId)` | `bool` | used by pages to show or hide |
+| `CurrentProject`, `CurrentEnvironment` | `ProjectDto?`, `EnvironmentDto?` | follow the route |
+| `Changed` | `event Action?` | for components |
+
+- These DTOs and `Permission` are the ones Kiota generates, not the server's own classes.
 
 # 3. Layout
 
