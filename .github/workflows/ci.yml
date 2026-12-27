@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  dotnet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      DOTNET_NOLOGO: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # MinVer reads the version from the tags.
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore Tuner.slnx
+
+      - name: Build
+        run: dotnet build Tuner.slnx --no-restore --configuration Release
+
+      - name: Check format
+        run: dotnet format Tuner.slnx --no-restore --verify-no-changes
+
+      - name: Unit and architecture tests
+        run: |
+          dotnet test --project tests/Tuner.SharedKernel.Tests --no-build --configuration Release
+          dotnet test --project tests/Tuner.Infrastructure.Tests --no-build --configuration Release
+          dotnet test --project tests/Tuner.ArchitectureTests --no-build --configuration Release
+
+      # Starts PostgreSQL and Valkey with Testcontainers. Holds the OpenAPI snapshot too.
+      - name: Integration tests
+        run: dotnet test --project tests/Tuner.IntegrationTests --no-build --configuration Release
+
+      - name: Keep the new OpenAPI document
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: openapi-received
+          path: "**/*.received.json"
+          if-no-files-found: ignore
