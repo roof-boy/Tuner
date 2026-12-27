@@ -13,7 +13,7 @@
 - [x] 7. [Change bus and leases](../00-foundations/bus-and-leases.md)
 - [x] 8. [API host](../00-foundations/api-host.md)
 - [x] 9. [Architecture tests](../00-foundations/architecture-tests.md)
-- [ ] 10. [CI workflow](../17-operations/ci-and-release.md), only `ci.yml`
+- [x] 10. [CI workflow](../17-operations/ci-and-release.md), only `ci.yml`
 
 ## Done when
 
