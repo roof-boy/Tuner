@@ -480,3 +480,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# What the OpenAPI snapshot test writes when the document changed
+*.received.json
