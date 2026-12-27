@@ -1,3 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
+  <ItemGroup>
+    <ProjectReference Include="..\Tuner.SharedKernel\Tuner.SharedKernel.csproj" />
+  </ItemGroup>
 </Project>
