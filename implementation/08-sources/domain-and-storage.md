@@ -1,5 +1,7 @@
 # Sources domain and storage
 
+Exact signatures: [internals](internals.md), [types](types.md).
+
 # 1. SourceDefinition (Core)
 
 One per block.

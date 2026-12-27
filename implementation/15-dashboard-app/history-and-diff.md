@@ -13,8 +13,8 @@ Route `/p/{project}/{env}/b/{block}/history`
 
 | Parameter | Type |
 | --- | --- |
-| `Changes` | list of field changes |
-| `LeftTitle`, `RightTitle` | text |
+| `Changes` | `IReadOnlyList<FieldChangeDto>` |
+| `LeftTitle`, `RightTitle` | `string` |
 
 - One row per changed field: path, before, after. Not colour alone: use added, removed and changed labels too.
 - Used by history, the save dialog, reviews, shadows and environment compare.

@@ -1,5 +1,7 @@
 # Projects domain and storage
 
+Exact signatures: [internals](internals.md), [types](types.md).
+
 # 1. Project (Core)
 
 | Member | Rules |
@@ -8,7 +10,9 @@
 | `VersionsToKeep` | 2 to 1000, default 50 |
 | `Rename`, `SetVersionsToKeep` | |
 
-# 2. Environment (Core)
+# 2. ProjectEnvironment (Core)
+
+Not named `Environment`, because that clashes with `System.Environment`.
 
 | Member | Rules |
 | --- | --- |

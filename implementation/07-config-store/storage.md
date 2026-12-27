@@ -1,5 +1,7 @@
 # ConfigStore storage
 
+Exact signatures: [ports-signatures](ports-signatures.md).
+
 # 1. IConfigBlockRepository
 
 | Method | Does |

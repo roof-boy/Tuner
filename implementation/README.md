@@ -24,7 +24,8 @@ Start here. Every file is short and covers one thing.
 
 ## Read once before coding
 
-- [conventions.md](conventions.md): rules every class follows, so the other files don't repeat them
+- [conventions.md](conventions.md): rules every class follows, so the other files don't repeat them. Section 8 explains the signatures
+- Files named `types`, `internals` and `…signatures` are for looking things up. No need to read them through
 - [decisions.md](decisions.md): where this spec fills a gap in the technical design
 
 ## Subsystems

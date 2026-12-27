@@ -1,5 +1,7 @@
 # Outbox
 
+Exact signatures: [common-signatures](common-signatures.md), [infrastructure-signatures](infrastructure-signatures.md).
+
 Contracts in `Tuner.Application.Common`, classes in `Tuner.Infrastructure`.
 
 # 1. Tables
@@ -26,7 +28,7 @@ A `BackgroundService`, active in the `worker` role.
 - Should run each matching `IIntegrationEventConsumer<T>` once per message, and write a receipt in the consumer's own transaction.
 - Should skip consumers that already have a receipt.
 - Should back off on failure, and park the message after 10 attempts.
-- Should append an `OutboxMessageParked` event when parking. The dashboard turns it into an alert.
+- Should append an `OutboxMessageParkedEvent` when parking. The dashboard turns it into an alert.
 - Should set `dispatched_at` when every consumer is done.
 
 # 4. Implement IOutboxReader

@@ -1,14 +1,16 @@
 # ISignInService
 
+Request and result types: [types](types.md).
+
 Decides whether a sign-in succeeds. `Tuner.Api` writes the cookie.
 
 # 1. Register ISignInService
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `SignInLocalAsync` | email, password | signed in, or "needs TOTP" with a short-lived ticket |
-| `CompleteTotpAsync` | ticket, code or recovery code | signed in |
-| `SignInExternalAsync` | provider id, subject, email, groups | signed in |
+| `SignInLocalAsync` | `LocalSignInRequest request`, `CancellationToken ct` | `Task<Result<SignInOutcome>>` |
+| `CompleteTotpAsync` | `TotpSignInRequest request`, `CancellationToken ct` | `Task<Result<SignedInUser>>` |
+| `SignInExternalAsync` | `ExternalSignInRequest request`, `CancellationToken ct` | `Task<Result<SignedInUser>>` |
 
 # 2. Implement ISignInService
 
@@ -36,7 +38,7 @@ Calls: `IUserDirectory`, `IRoleRepository`, `IIdentityProviderRepository`, `IAud
 
 # 3. Both successful paths
 
-- Should audit and emit `UserSignedIn`.
+- Should audit and emit `UserSignedInEvent`.
 
 # 4. Cookie (Tuner.Api)
 

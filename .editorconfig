@@ -1,0 +1,5 @@
+root = true
+
+# dotnet ef writes these files. Don't hold them to the rules for our own code.
+[**/Migrations/*.cs]
+generated_code = true

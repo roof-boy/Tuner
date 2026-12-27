@@ -1,12 +1,14 @@
 # RetentionJob
 
+Request and result types: [types](types.md).
+
 Nightly `PeriodicJob`. Calls `IRetentionService.CollectAsync`.
 
 # 1. Register IRetentionService
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `CollectAsync` | nothing | number of versions removed |
+| `CollectAsync` | `CancellationToken ct` | `Task<Result<int>>` |
 
 # 2. Implement IRetentionService
 

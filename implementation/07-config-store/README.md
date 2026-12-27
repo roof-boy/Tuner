@@ -14,9 +14,12 @@ Row 5. Schema `config`. Blocks, versions and history. The heart of Tuner.
 | [schema-migration-target](schema-migration-target.md) | Rewrites values for a new schema | M2 |
 | [retention-job](retention-job.md) | Deletes old versions | M2 |
 | [endpoints](endpoints.md) | Routes | M2 |
+| [types](types.md) | Exact requests, results, enums, events | M2 |
+| [internals](internals.md) | Exact members of the entities and internal classes | M2 |
+| [ports-signatures](ports-signatures.md) | Exact members of the repository | M2 |
 
 - **Calls:** Schemas, Projects, Secrets, Audit
-- **Emits:** `BlockVersionPublished`, `BlockUndone`, `BlockRedone`, `BlockRestored`
+- **Emits:** `ChangeNotice` with the kinds `Published`, `Undone`, `Redone`, `Restored`, `Migrated`
 
 `IConfigBlockService` is one interface, described in three files so each stays short. Split the class with `partial` in the same way.
 

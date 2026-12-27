@@ -1,5 +1,7 @@
 # Approvals domain and storage
 
+Exact signatures: [internals](internals.md), [types](types.md).
+
 # 1. ChangeRequest (aggregate)
 
 | Member | Rules |

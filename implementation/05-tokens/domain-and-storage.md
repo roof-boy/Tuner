@@ -1,5 +1,7 @@
 # Tokens domain and storage
 
+Exact signatures: [internals](internals.md), [types](types.md).
+
 # 1. ApiToken (Core)
 
 | Member | Rules |

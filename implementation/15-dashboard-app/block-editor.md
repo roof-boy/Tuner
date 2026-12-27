@@ -7,10 +7,11 @@ The most important component. Draws a form from a `SchemaDefinition`.
 | Parameter | Type |
 | --- | --- |
 | `Definition` | `SchemaDefinition` |
-| `Values` | JSON, two-way |
-| `Origins` | default, inherited or own, per field |
-| `ServerErrors` | by path |
-| `ReadOnly` | flag |
+| `Values` | `JsonObject` |
+| `ValuesChanged` | `EventCallback<JsonObject>` |
+| `Origins` | `IReadOnlyDictionary<string, FieldOrigin>`, by path |
+| `ServerErrors` | `IReadOnlyList<FieldError>` |
+| `ReadOnly` | `bool` |
 
 - Should run `ValueChecker` while typing, with the same options as the server.
 - Should match errors to fields by path.

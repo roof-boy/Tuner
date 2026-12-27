@@ -1,5 +1,7 @@
 # ConfigStore domain
 
+Exact signatures: [internals](internals.md), [types](types.md).
+
 # 1. ConfigBlock (aggregate)
 
 | Member | Does |

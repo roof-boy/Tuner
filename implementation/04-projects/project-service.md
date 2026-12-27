@@ -1,14 +1,16 @@
 # IProjectService
 
+Request and result types: [types](types.md).
+
 # 1. Register IProjectService
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `CreateAsync` | name, optional key, description | `ProjectDto` |
-| `UpdateAsync` | project id, name, description | `ProjectDto` |
-| `SetRetentionAsync` | project id, versions to keep | nothing |
-| `GetAsync` *(read)* | project id | `ProjectDto` |
-| `ListAsync` *(read)* | optional project ids | list of `ProjectDto` |
+| `CreateAsync` | `CreateProjectRequest request`, `CancellationToken ct` | `Task<Result<ProjectDto>>` |
+| `UpdateAsync` | `UpdateProjectRequest request`, `CancellationToken ct` | `Task<Result<ProjectDto>>` |
+| `SetRetentionAsync` | `SetRetentionRequest request`, `CancellationToken ct` | `Task<Result>` |
+| `GetAsync` *(read)* | `Guid projectId`, `CancellationToken ct` | `Task<Result<ProjectDto>>` |
+| `ListAsync` *(read)* | `IReadOnlyCollection<Guid>? projectIds`, `CancellationToken ct` | `Task<Result<IReadOnlyList<ProjectDto>>>` |
 
 # 2. Implement IProjectService
 

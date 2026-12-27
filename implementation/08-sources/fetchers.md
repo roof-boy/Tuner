@@ -1,10 +1,14 @@
 # Fetchers
 
+Request and result types: [types](types.md).
+
 # 1. Register ISourceFetcher
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `FetchAsync` | definition, resolved secrets, previous values | raw JSON or an error |
+| `FetchAsync` | `FetchContext context`, `CancellationToken ct` | `Task<FetchOutcome>` |
+
+Property: `SourceKind Kind`
 
 - One class per kind, picked by `Kind`. A fetcher only gets data. Mapping and validation happen in [the resolver](dynamic-resolver.md).
 

@@ -15,12 +15,12 @@ Calls: `IChangeRequestRepository`, `IAccessControl`, `IEnvironmentService`, `Cha
 - Should refuse with `Conflict` when out of date, or when a base version isn't live anymore.
 - Should call `ChangeApplier.ApplyAsync` in the same operation. If applying fails, the request stays open.
 - Should not try to mark the request out of date itself. The refusal rolls back, so the mark would be lost.
-- Should emit `ChangeRequestApproved`.
+- Should emit `ChangeRequestApprovedEvent`.
 
 ## 2.2 DenyAsync
 
 - Should delete secrets that only this request uses.
-- Should emit `ChangeRequestDenied`.
+- Should emit `ChangeRequestDeniedEvent`.
 
 ## 2.3 RebaseAsync
 
@@ -34,7 +34,7 @@ Calls: `IChangeRequestRepository`, `IAccessControl`, `IEnvironmentService`, `Cha
 ## 2.4 WithdrawAsync
 
 - Author only. Same clean-up as deny.
-- Should emit `ChangeRequestWithdrawn`.
+- Should emit `ChangeRequestWithdrawnEvent`.
 
 ## 2.5 GetAsync
 

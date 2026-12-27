@@ -1,22 +1,24 @@
 # Dashboard consumers
 
+Exact signatures: [internals](internals.md).
+
 Outbox consumers. Each changes only this module's tables.
 
 # 1. ReviewQueueConsumer (M5)
 
 | Event | Effect |
 | --- | --- |
-| `ChangeRequestOpened` | add a row with project, environment, reviewer role, author |
-| `ChangeRequestApproved`, `ChangeRequestDenied`, `ChangeRequestWithdrawn` | remove the row |
+| `ChangeRequestOpenedEvent` | add a row with project, environment, reviewer role, author |
+| `ChangeRequestApprovedEvent`, `ChangeRequestDeniedEvent`, `ChangeRequestWithdrawnEvent` | remove the row |
 
 # 2. AlertConsumer
 
 | Event | Alert | Milestone |
 | --- | --- | --- |
-| `OutboxMessageParked` | instance: an event couldn't be delivered | M4 |
-| `BreakGlassUsed` | project: shown to the environment's reviewers | M5 |
-| `SourceFailing` | project: a source fails again and again | M7 |
-| `SourceRecovered` | clears the one above | M7 |
+| `OutboxMessageParkedEvent` | instance: an event couldn't be delivered | M4 |
+| `BreakGlassUsedEvent` | project: shown to the environment's reviewers | M5 |
+| `SourceFailingEvent` | project: a source fails again and again | M7 |
+| `SourceRecoveredEvent` | clears the one above | M7 |
 
 - Should keep one open alert per cause, with a counter, not one per event.
 

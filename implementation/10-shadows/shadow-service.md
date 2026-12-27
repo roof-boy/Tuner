@@ -1,19 +1,21 @@
 # IShadowService
 
+Request and result types: [types](types.md).
+
 # 1. Register IShadowService
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `StartAsync` | environment id, scope, percentage, items (block id, base version, `PreparedValues`), reason | `ShadowDto` |
-| `ResizeAsync` | shadow id, percentage | `ShadowDto` |
-| `PinAsync` | shadow id, instance id | nothing |
-| `UnpinAsync` | shadow id, instance id | nothing |
-| `CommitAsync` | shadow id | nothing |
-| `RollBackAsync` | shadow id, reason | nothing |
-| `GetAsync` *(read)* | shadow id | `ShadowDto` with candidates |
-| `ListAsync` *(read)* | environment id, status | list of `ShadowDto` |
-| `ListRunningAsync` *(read)* | environment id | small records for the assigner |
-| `GetCoverageAsync` *(read)* | block ids | running shadow per block, if any |
+| `StartAsync` | `StartShadowRequest request`, `CancellationToken ct` | `Task<Result<ShadowDto>>` |
+| `ResizeAsync` | `ResizeShadowRequest request`, `CancellationToken ct` | `Task<Result<ShadowDto>>` |
+| `PinAsync` | `PinInstanceRequest request`, `CancellationToken ct` | `Task<Result>` |
+| `UnpinAsync` | `PinInstanceRequest request`, `CancellationToken ct` | `Task<Result>` |
+| `CommitAsync` | `Guid projectId`, `Guid shadowId`, `CancellationToken ct` | `Task<Result>` |
+| `RollBackAsync` | `RollBackShadowRequest request`, `CancellationToken ct` | `Task<Result>` |
+| `GetAsync` *(read)* | `Guid projectId`, `Guid shadowId`, `CancellationToken ct` | `Task<Result<ShadowDto>>` |
+| `ListAsync` *(read)* | `Guid projectId`, `Guid environmentId`, `ShadowStatus? status`, `CancellationToken ct` | `Task<Result<IReadOnlyList<ShadowDto>>>` |
+| `ListRunningAsync` *(read)* | `Guid environmentId`, `CancellationToken ct` | `Task<Result<IReadOnlyList<RunningShadow>>>` |
+| `GetCoverageAsync` *(read)* | `IReadOnlyCollection<Guid> blockIds`, `CancellationToken ct` | `Task<Result<IReadOnlyList<BlockCoverage>>>` |
 
 # 2. Implement IShadowService
 
@@ -24,11 +26,11 @@ Calls: `IShadowRepository`, `IConfigBlockService`, `IAuditWriter`
 - Only [Approvals](../11-approvals/change-service.md) may call this.
 - Should refuse with `Conflict` when a shadow with the same scope already runs.
 - Should call `IConfigBlockService.CreateCandidateAsync` per block.
-- Should emit `ShadowStarted`.
+- Should raise `ShadowStarted`.
 
 ## 2.2 ResizeAsync
 
-- Should emit `ShadowResized`, up or down.
+- Should raise `ShadowResized`, up or down.
 
 ## 2.3 PinAsync
 
@@ -43,13 +45,13 @@ Calls: `IShadowRepository`, `IConfigBlockService`, `IAuditWriter`
 - Should call `PromoteCandidateAsync` for every candidate, all in one operation.
 - Committing a **project** shadow should be refused while a block shadow covers one of its blocks. Name the block.
 - Committing a **block** shadow should drop that block from a running project shadow ([B12](../decisions.md)). If it was the only one, roll the project shadow back.
-- Should emit `ShadowCommitted`.
+- Should raise `ShadowCommitted`.
 
 ## 2.6 RollBackAsync
 
 - Should not touch ConfigStore. Live never changed.
 - Should always be possible, whatever else is wrong.
-- Should emit `ShadowRolledBack`.
+- Should raise `ShadowRolledBack`.
 
 ## 2.7 GetAsync
 

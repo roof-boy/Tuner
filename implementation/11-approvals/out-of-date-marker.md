@@ -1,10 +1,12 @@
 # OutOfDateMarker
 
+Exact signatures: [internals](internals.md).
+
 An outbox consumer. Calls `IChangeRequestRepository`.
 
 # 1. ConsumeAsync
 
-- Consumes ConfigStore's version events and `ShadowCommitted`.
+- Consumes `ChangeNotice`. Should ignore the kinds `DynamicChanged`, `ShadowStarted`, `ShadowResized` and `ShadowRolledBack`.
 - Should find open requests that touch the block with a different base version, and mark them out of date.
 - Should skip a request whose base is live again, for example after undo and redo.
 - Should write one audit entry per request.

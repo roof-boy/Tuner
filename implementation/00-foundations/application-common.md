@@ -1,5 +1,7 @@
 # Application.Common contracts
 
+Exact signatures: [common-signatures](common-signatures.md), [message-signatures](message-signatures.md).
+
 Project `Tuner.Application.Common`. Interfaces only; the implementations are in `Tuner.Infrastructure` or `Tuner.Api`.
 
 # 1. Declare the contracts

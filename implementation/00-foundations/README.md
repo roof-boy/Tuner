@@ -13,4 +13,8 @@ Milestone [M0](../milestones/m00-foundations.md). Shared code that every module 
 | [bus-and-leases](bus-and-leases.md) | `IChangeBus`, `ILeaseManager` |
 | [api-host](api-host.md) | `Program.cs`, filters, Problem Details |
 | [architecture-tests](architecture-tests.md) | Layer and module rules |
+| [shared-kernel-signatures](shared-kernel-signatures.md) | Exact members: `Result`, `Error`, `Entity` |
+| [common-signatures](common-signatures.md) | Exact members: handlers, outbox, leases, actor |
+| [message-signatures](message-signatures.md) | Exact records: `ChangeNotice`, bus messages, paging, enums |
+| [infrastructure-signatures](infrastructure-signatures.md) | Exact members: DbContext base, jobs, endpoint helpers |
 

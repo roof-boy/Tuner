@@ -1,5 +1,7 @@
 # ScriptFetch
 
+Exact signatures: [signatures](signatures.md).
+
 The only way out of the sandbox.
 
 # 1. FetchAsync

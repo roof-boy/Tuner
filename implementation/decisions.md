@@ -32,6 +32,8 @@ Writing the steps showed places where the design was silent or didn't work as wr
 | B10 | Is an Instance Admin also Admin in every project? | Yes, except for revealing secrets |
 | B11 | A change in a parent environment flows into a protected child without review. Allowed? | No. A protected environment can only inherit from a protected one |
 | B12 | A block shadow is committed while a project shadow also covers that block. What then? | The block leaves the project shadow, so its old candidate can't overwrite the commit |
+| B13 | Who sees repository interfaces? | Only their own module. They return internal Core types, so C# doesn't allow them to be public |
+| B14 | Where do `ProjectRole` and `ActorRef` live? | In `Tuner.SharedKernel`, because several Cores need them |
 
 # 3. Checked in December 2026
 

@@ -1,5 +1,7 @@
 # Webhooks domain and storage
 
+Exact signatures: [internals](internals.md), [types](types.md).
+
 # 1. Webhook (Core)
 
 | Member | Rules |
@@ -10,7 +12,7 @@
 | `Enabled` | |
 | `Matches(notice)` | all three filters |
 
-# 2. Delivery (Core)
+# 2. WebhookDelivery (Core)
 
 | Member | Rules |
 | --- | --- |

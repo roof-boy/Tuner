@@ -1,5 +1,7 @@
 # ScriptRunner
 
+Exact signatures: [signatures](signatures.md).
+
 # 1. RunAsync
 
 Takes a `RunRequest`, returns a `RunResult`.

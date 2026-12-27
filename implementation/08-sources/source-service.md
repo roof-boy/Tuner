@@ -1,15 +1,17 @@
 # ISourceService
 
+Request and result types: [types](types.md).
+
 # 1. Register ISourceService
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `GetAsync` *(read)* | block id | `SourceDto`, secrets masked |
-| `SaveAsync` | block id, definition | `SourceDto` |
-| `RemoveAsync` | block id | nothing |
-| `TestRunAsync` | block id, unsaved definition | output, field errors, logs, duration |
-| `RefreshNowAsync` | block id | `DynamicResult` |
-| `GetFetchLogAsync` *(read)* | block id | last fetches |
+| `GetAsync` *(read)* | `Guid projectId`, `Guid blockId`, `CancellationToken ct` | `Task<Result<SourceDto>>` |
+| `SaveAsync` | `SaveSourceRequest request`, `CancellationToken ct` | `Task<Result<SourceDto>>` |
+| `RemoveAsync` | `Guid projectId`, `Guid blockId`, `CancellationToken ct` | `Task<Result>` |
+| `TestRunAsync` | `SaveSourceRequest request`, `CancellationToken ct` | `Task<Result<TestRunDto>>` |
+| `RefreshNowAsync` | `Guid projectId`, `Guid blockId`, `CancellationToken ct` | `Task<Result<DynamicResult>>` |
+| `GetFetchLogAsync` *(read)* | `Guid projectId`, `Guid blockId`, `CancellationToken ct` | `Task<Result<IReadOnlyList<FetchLogEntryDto>>>` |
 
 # 2. Implement ISourceService
 

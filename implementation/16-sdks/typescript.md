@@ -4,14 +4,21 @@
 
 # 1. Public
 
-| Member | Does |
+| Member | Parameters | Returns |
+| --- | --- | --- |
+| `createTuner` | `options: TunerOptions` | `TunerClient` |
+| `client.start` | none | `Promise<void>`, done at the first values |
+| `client.get<T>` | `block: string` | `Readonly<T>` |
+| `client.info` | `block: string` | `BlockInfo` |
+| `client.on` | `event: "change"`, `handler: (change: BlockChange) => void` | `() => void`, stops it |
+| `client.close` | none | `Promise<void>` |
+
+| Type | Properties |
 | --- | --- |
-| `createTuner(options)` | checks options, returns a client |
-| `client.start()` | promise for the first values |
-| `client.get<T>(block)` | current values |
-| `client.info(block)` | version, shadow, stale |
-| `client.on("change", handler)` | returns a function that stops it |
-| `client.close()` | stops everything |
+| `BlockInfo` | `version: string`, `shadowId: string \| null`, `isStale: boolean` |
+| `BlockChange` | `block: string`, `old: BlockInfo \| null`, `new: BlockInfo` |
+
+- `TunerOptions` has the same options as [.NET](dotnet-signatures.md), in camelCase.
 
 # 2. Files
 

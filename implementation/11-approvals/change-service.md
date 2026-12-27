@@ -1,17 +1,19 @@
 # IChangeService: submit
 
+Request and result types: [types](types.md).
+
 # 1. Register IChangeService
 
-| Method | Takes | Returns | File |
+| Method | Parameters | Returns | File |
 | --- | --- | --- | --- |
-| `SubmitAsync` | `ChangeSubmission` | applied result, or change request id | here |
-| `BreakGlassAsync` | `ChangeSubmission` | applied result | here |
-| `ApproveAsync` | request id, comment | applied result | [reviews](review-methods.md) |
-| `DenyAsync` | request id, comment | nothing | [reviews](review-methods.md) |
-| `RebaseAsync` | request id | `ChangeRequestDto` | [reviews](review-methods.md) |
-| `WithdrawAsync` | request id | nothing | [reviews](review-methods.md) |
-| `GetAsync` *(read)* | request id | `ChangeRequestDto` with diff | [reviews](review-methods.md) |
-| `ListAsync` *(read)* | project, environment, status | page of requests | [reviews](review-methods.md) |
+| `SubmitAsync` | `ChangeSubmission submission`, `CancellationToken ct` | `Task<Result<ChangeOutcome>>` | here |
+| `BreakGlassAsync` | `ChangeSubmission submission`, `CancellationToken ct` | `Task<Result<ChangeOutcome>>` | here |
+| `ApproveAsync` | `ReviewRequest request`, `CancellationToken ct` | `Task<Result<ChangeOutcome>>` | [reviews](review-methods.md) |
+| `DenyAsync` | `ReviewRequest request`, `CancellationToken ct` | `Task<Result>` | [reviews](review-methods.md) |
+| `RebaseAsync` | `Guid projectId`, `Guid requestId`, `CancellationToken ct` | `Task<Result<ChangeRequestDto>>` | [reviews](review-methods.md) |
+| `WithdrawAsync` | `Guid projectId`, `Guid requestId`, `CancellationToken ct` | `Task<Result>` | [reviews](review-methods.md) |
+| `GetAsync` *(read)* | `Guid projectId`, `Guid requestId`, `CancellationToken ct` | `Task<Result<ChangeRequestDto>>` | [reviews](review-methods.md) |
+| `ListAsync` *(read)* | `ChangeRequestFilter filter`, `PageRequest page`, `CancellationToken ct` | `Task<Result<Page<ChangeRequestSummaryDto>>>` | [reviews](review-methods.md) |
 
 # 2. ChangeSubmission
 
@@ -31,7 +33,7 @@ Calls: `IEnvironmentService`, `IShadowService`, `IConfigBlockService`, `ChangeAp
 2. Refuse with `Conflict` when a running shadow covers a block. One exception: starting a shadow of the other scope, since a block shadow and a project shadow may overlap.
 3. For new values, call `IConfigBlockService.PrepareAsync`. From here on, no plain secrets.
 4. Environment doesn't require approval: call `ChangeApplier.ApplyAsync`.
-5. Otherwise: open a change request and emit `ChangeRequestOpened`.
+5. Otherwise: open a change request and emit `ChangeRequestOpenedEvent`.
 
 - In M2, build steps 1, 3 and 4 only.
 - Works the same for users and tokens.
@@ -42,7 +44,7 @@ Calls: `IEnvironmentService`, `IShadowService`, `IConfigBlockService`, `ChangeAp
 - Should follow the same steps, but always apply.
 - Should refuse when the environment doesn't require approval. Nothing to break there.
 - Should not bypass validation or the shadow check.
-- Should set the break-glass flag on the version, audit it, and emit `BreakGlassUsed`.
+- Should set the break-glass flag on the version, audit it, and emit `BreakGlassUsedEvent`.
 - The reason is optional.
 
 # 4. ChangeApplier (internal)

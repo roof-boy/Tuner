@@ -4,14 +4,22 @@
 
 # 1. Public
 
-| Member | Does |
+- `Tuner(options: TunerOptions)`: for normal code. Updates in a background thread.
+- `AsyncTuner(options: TunerOptions)`: for asyncio.
+
+| Member | Parameters | Returns |
+| --- | --- | --- |
+| `start`, `close` | none | `None`. `async` in `AsyncTuner`. Also as `with` and `async with` |
+| `get` | `block: str` | `Mapping[str, Any]`, read-only |
+| `info` | `block: str` | `BlockInfo` |
+| `on_change` | `handler: Callable[[BlockChange], None]` | `Callable[[], None]`, stops it |
+
+| Dataclass (frozen) | Fields |
 | --- | --- |
-| `Tuner(options)` | for normal code; updates in a background thread |
-| `AsyncTuner(options)` | for asyncio |
-| `.start()`, `.close()` | also as `with` and `async with` |
-| `.get(block)` | read-only mapping |
-| `.info(block)` | version, shadow, stale |
-| `.on_change(handler)` | returns a function that stops it |
+| `BlockInfo` | `version: str`, `shadow_id: UUID \| None`, `is_stale: bool` |
+| `BlockChange` | `block: str`, `old: BlockInfo \| None`, `new: BlockInfo` |
+
+- `TunerOptions` has the same options as [.NET](dotnet-signatures.md), in snake_case.
 
 # 2. Modules
 

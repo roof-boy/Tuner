@@ -1,13 +1,15 @@
 # IInstanceDirectory
 
+Request and result types: [types](types.md).
+
 Knows which instances exist and what they run.
 
 # 1. Register IInstanceDirectory
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `Record` | environment, instance id, token id, SDK, versions served | nothing |
-| `ListAsync` *(read)* | environment id, optional block id | list of `InstanceDto` |
+| `Record` | `InstanceSighting sighting` | `void` |
+| `ListAsync` *(read)* | `Guid projectId`, `Guid environmentId`, `Guid? blockId`, `CancellationToken ct` | `Task<Result<IReadOnlyList<InstanceDto>>>` |
 
 # 2. Implement IInstanceDirectory
 

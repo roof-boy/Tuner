@@ -1,41 +1,47 @@
-var builder = WebApplication.CreateBuilder(args);
+using Scalar.AspNetCore;
+using Tuner.Api;
+using Tuner.Api.Endpoints;
+using Tuner.Api.Security;
+using Tuner.Infrastructure;
+using Tuner.Infrastructure.Hosting;
+using Tuner.Infrastructure.Persistence;
+using Tuner.ServiceDefaults;
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+// "tuner migrate" applies the migrations and stops, for operators who want that as a separate step.
+var migrateOnly = args is ["migrate", ..];
+
+var builder = WebApplication.CreateBuilder(args);
+var roles = builder.Configuration.GetTunerRoles();
+
+builder.AddTunerDefaults();
+builder.Services.AddTunerInfrastructure(builder.Configuration);
+
+// Each module adds its Add…Application() and Add…Infrastructure(builder.Configuration) here, in the order of its row.
+
+builder.Services.AddTunerSecurity(builder.Configuration);
+builder.Services.AddTunerProblemDetails();
+builder.Services.AddOpenApi("v1");
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+// Before the server listens and before any job starts.
+await app.Services.GetRequiredService<MigrationRunner>().RunAsync(app.Lifetime.ApplicationStopping);
+if (migrateOnly)
 {
-    app.MapOpenApi();
+    return;
 }
 
-app.UseHttpsRedirection();
+app.UseTunerSecurity();
+app.MapTunerHealth();
 
-var summaries = new[]
+if (roles.HasFlag(TunerRoles.Api))
 {
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
+    app.MapOpenApi("/openapi/{documentName}.json");
+    app.MapScalarApiReference("/scalar", options => options.WithOpenApiRoutePattern("/openapi/{documentName}.json").DisableDefaultFonts());
 
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
-
-app.Run();
-
-sealed record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
+    app.MapManagementApi();
+    app.MapDeliveryApi();
+    app.MapDashboard();
 }
+
+await app.RunAsync();

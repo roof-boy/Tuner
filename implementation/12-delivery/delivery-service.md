@@ -1,13 +1,15 @@
 # IDeliveryService
 
+Request and result types: [types](types.md).
+
 # 1. Register IDeliveryService
 
-| Method | Takes | Returns |
+| Method | Parameters | Returns |
 | --- | --- | --- |
-| `GetBlockAsync` *(read)* | client request, block key | `ResolvedBlock` |
-| `GetBlocksAsync` *(read)* | client request, block keys | `ResolvedSet` |
-| `GetEnvironmentAsync` *(read)* | client request | `ResolvedSet` |
-| `WriteBlockAsync` | client request, block key, base version, values, reason | version, or change request id |
+| `GetBlockAsync` *(read)* | `ClientRequest request`, `string blockKey`, `CancellationToken ct` | `Task<Result<BlockResponse>>` |
+| `GetBlocksAsync` *(read)* | `ClientRequest request`, `IReadOnlyList<string> blockKeys`, `CancellationToken ct` | `Task<Result<BlockSetResponse>>` |
+| `GetEnvironmentAsync` *(read)* | `ClientRequest request`, `CancellationToken ct` | `Task<Result<BlockSetResponse>>` |
+| `WriteBlockAsync` | `WriteBlockRequest request`, `CancellationToken ct` | `Task<Result<WriteOutcome>>` |
 
 A client request holds: `TokenPrincipal`, project key, environment key, instance id, SDK, `If-None-Match`.
 

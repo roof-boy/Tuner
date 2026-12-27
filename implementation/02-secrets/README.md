@@ -10,9 +10,12 @@ Row 2. Schema `secrets`. Encrypts sensitive values and resolves external ones.
 | [secret-service](secret-service.md) | `ISecretService` | M1 |
 | [secret-resolver](secret-resolver.md) | `ISecretResolver`, external stores | M3, external in M8 |
 | [endpoints](endpoints.md) | Routes | M4, rotation in M8 |
+| [types](types.md) | Exact requests, results, enums, events | M1 |
+| [entity-signatures](entity-signatures.md) | Exact members of the entities | M1 |
+| [internals](internals.md) | Exact members of the repository and cipher | M1 |
 
 - **Calls:** Audit
-- **Emits:** `SecretRevealed`, `MasterKeyRotated`
+- **Emits:** `SecretRevealedEvent`, `MasterKeyRotatedEvent`
 
 ## The layers of keys
 
