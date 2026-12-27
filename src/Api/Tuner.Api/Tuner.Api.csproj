@@ -2,6 +2,18 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Scalar.AspNetCore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\Tuner.SharedKernel\Tuner.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\BuildingBlocks\Tuner.Application.Common\Tuner.Application.Common.csproj" />
+    <ProjectReference Include="..\..\BuildingBlocks\Tuner.Infrastructure\Tuner.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Hosting\Tuner.ServiceDefaults\Tuner.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Tuner.IntegrationTests" />
   </ItemGroup>
 
 </Project>
