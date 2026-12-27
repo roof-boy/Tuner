@@ -18,22 +18,34 @@
             return new Result(true, null);
         }
 
+        public static Result<T> Success<T>(T value)
+        {
+            return new Result<T>(true, value, null);
+        }
+
         public static Result Failure(Error error)
         {
             return new Result(false, error);
         }
+
+        public static Result<T> Failure<T>(Error error)
+        {
+            return new Result<T>(false, default, error);
+        }
+
+        public static implicit operator Result(Error error) => Failure(error);
     }
 
-    public class Result<T> : Result
+    public sealed class Result<T> : Result
     {
-        public T? Value
+        public T Value
         {
             get => IsSuccess ? field : throw new InvalidOperationException("You cannot access the value of a failed result.");
         }
 
-        protected Result(bool isSuccess, T? value, Error? error) : base(isSuccess, error)
+        internal Result(bool isSuccess, T? value, Error? error) : base(isSuccess, error)
         {
-            Value = value;
+            Value = value!;
         }
 
         public static implicit operator Result<T>(T value) => new(true, value, null);

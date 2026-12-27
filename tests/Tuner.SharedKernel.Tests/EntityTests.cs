@@ -30,13 +30,5 @@ public class EntityTests
         Assert.False(entity.Equals(FirstId));
     }
 
-    private sealed class TestEntity : Entity
-    {
-        // Entity offers no way to set Id yet, so this uses reflection.
-        // Once it has a protected constructor, use ": base(id)" instead.
-        public TestEntity(Guid id)
-        {
-            typeof(Entity).GetProperty(nameof(Id))!.SetValue(this, id);
-        }
-    }
+    private sealed class TestEntity(Guid id) : Entity(id);
 }

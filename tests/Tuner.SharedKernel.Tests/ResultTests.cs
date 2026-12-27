@@ -2,7 +2,7 @@
 
 public class ResultTests
 {
-    private static readonly Error NotFound = new(ErrorKind.NotFound, "config.block_not_found", "Block not found.", null);
+    private static readonly Error NotFound = new(ErrorKind.NotFound, "config.block_not_found", "Block not found.");
 
     [Fact]
     public void SuccessHasNoError()
@@ -41,6 +41,36 @@ public class ResultTests
         Result<int> result = NotFound;
 
         Assert.False(result.IsSuccess);
+        Assert.True(result.IsFailure);
+        Assert.Same(NotFound, result.Error);
+    }
+
+    [Fact]
+    public void ErrorConvertsToFailureWithoutValue()
+    {
+        Result result = NotFound;
+
+        Assert.True(result.IsFailure);
+        Assert.Same(NotFound, result.Error);
+    }
+
+    [Fact]
+    public void SuccessAcceptsAnInterfaceType()
+    {
+        // C# has no implicit conversion from an interface, so lists need this method.
+        IReadOnlyList<int> list = [1, 2];
+
+        Result<IReadOnlyList<int>> result = Result.Success(list);
+
+        Assert.True(result.IsSuccess);
+        Assert.Same(list, result.Value);
+    }
+
+    [Fact]
+    public void GenericFailureCarriesTheError()
+    {
+        var result = Result.Failure<int>(NotFound);
+
         Assert.True(result.IsFailure);
         Assert.Same(NotFound, result.Error);
     }

@@ -1,19 +1,23 @@
 ﻿namespace Tuner.SharedKernel
 {
-    public class AggregateRoot
+    public abstract class AggregateRoot : Entity
     {
-        private readonly List<IDomainEvent> _domainEvents;
+        private readonly List<IDomainEvent> _domainEvents = [];
 
         public IReadOnlyList<IDomainEvent> DomainEvents => _domainEvents.AsReadOnly();
 
-        protected AggregateRoot()
+        protected AggregateRoot(Guid id) : base(id)
         {
-            _domainEvents = new List<IDomainEvent>();
         }
 
-        protected void Raise(IDomainEvent raisedEvent)
+        // For EF Core, which sets Id when it loads an aggregate.
+        protected AggregateRoot()
         {
-            _domainEvents.Add(raisedEvent);
+        }
+
+        protected void Raise(IDomainEvent domainEvent)
+        {
+            _domainEvents.Add(domainEvent);
         }
 
         public void ClearDomainEvents()

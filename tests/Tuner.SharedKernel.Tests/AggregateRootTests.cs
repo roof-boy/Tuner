@@ -2,7 +2,7 @@
 
 public class AggregateRootTests
 {
-    private static readonly DateTime Now = new(2026, 1, 1, 12, 0, 0, DateTimeKind.Utc);
+    private static readonly DateTimeOffset Now = new(2026, 1, 1, 12, 0, 0, TimeSpan.Zero);
 
     [Fact]
     public void StartsWithoutEvents()
@@ -34,10 +34,26 @@ public class AggregateRootTests
         Assert.Empty(aggregate.DomainEvents);
     }
 
+    [Fact]
+    public void KeepsItsId()
+    {
+        var id = Guid.Parse("01980000-0000-7000-8000-000000000001");
+
+        Assert.Equal(id, new TestAggregate(id).Id);
+    }
+
     private sealed class TestAggregate : AggregateRoot
     {
+        public TestAggregate()
+        {
+        }
+
+        public TestAggregate(Guid id) : base(id)
+        {
+        }
+
         public void Do(IDomainEvent domainEvent) => Raise(domainEvent);
     }
 
-    private sealed record TestEvent(DateTime OccuredAt) : IDomainEvent;
+    private sealed record TestEvent(DateTimeOffset OccurredAt) : IDomainEvent;
 }
